@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using OpenTelemetry;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
@@ -51,21 +51,10 @@ builder.Services.AddSwaggerGen(options =>
 
 	options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, securityScheme);
 
-	var securityRequirement = new OpenApiSecurityRequirement
+	options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
 	{
-		{
-			new OpenApiSecurityScheme
-			{
-				Reference = new OpenApiReference
-				{
-					Type = ReferenceType.SecurityScheme,
-					Id = JwtBearerDefaults.AuthenticationScheme
-				}
-			},
-			[]
-		}
-	};
-	options.AddSecurityRequirement(securityRequirement);
+		[new OpenApiSecuritySchemeReference(JwtBearerDefaults.AuthenticationScheme, document)] = []
+	});
 
 	options.EnableAnnotations();
 

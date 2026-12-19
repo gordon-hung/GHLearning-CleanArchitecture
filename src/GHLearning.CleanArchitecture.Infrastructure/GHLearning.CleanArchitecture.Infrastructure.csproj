@@ -1,20 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
-
 	<ItemGroup>
-		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+		<PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
 		<PackageReference Include="CorrelationId" Version="3.0.1" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.5" />
-		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="8.0.14" />
-		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
-		<PackageReference Include="Scrutor" Version="6.0.1" />
-		<PackageReference Include="SequentialGuid" Version="4.0.6" />
-		<PackageReference Include="System.Linq.Async" Version="6.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+		<!-- JwtBearer -> Microsoft.IdentityModel.Tokens 8.x 間接引用 Microsoft.Bcl.Cryptography 10.0.2（GHSA-jhxf-6qff-p2jg），直接指定已修正版本 -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="11.0.1" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="11.0.1" />
+		<PackageReference Include="Scrutor" Version="7.0.0" />
+		<PackageReference Include="SequentialGuid" Version="7.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
