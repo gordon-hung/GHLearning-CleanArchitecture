@@ -37,4 +37,4 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
             token: ${{ secrets.CODECOV_TOKEN }}
-            slug: gordon-hung/GHLearning-CleanArchitecture
+            slug: gordon-hung/ghlearning-cleanarchitecture
