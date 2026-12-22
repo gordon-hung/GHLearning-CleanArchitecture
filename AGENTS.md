@@ -28,6 +28,7 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.CleanArchitecture.WebApi/GHLearning.CleanArchitecture.WebApi.csproj` (web)
   - `test/GHLearning.CleanArchitecture.ApplicationTests/GHLearning.CleanArchitecture.ApplicationTests.csproj` (tests)
   - `test/GHLearning.CleanArchitecture.InfrastructureTests/GHLearning.CleanArchitecture.InfrastructureTests.csproj` (tests)
+  - `test/GHLearning.CleanArchitecture.WebApiTests/GHLearning.CleanArchitecture.WebApiTests.csproj` (tests)
 
 ## Build and test
 
@@ -36,6 +37,8 @@ dotnet restore
 dotnet build
 dotnet test
 ```
+
+Tests must stay isolated: never connect to a real MySQL database, OpenTelemetry collector or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
 
 CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 

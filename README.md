@@ -50,7 +50,7 @@ The sample domain contains **Users** (register, login with JWT, query) and **Tod
 | `GHLearning.CleanArchitecture.SharedKernel` | Shared kernel | Code shared across layers: `Result`, `Error`, `ValidationError`, trace headers, `ISequentialGuidGenerator`. |
 | `GHLearning.CleanArchitecture.Migrations` | Infrastructure | EF Core `SampleContext`, entity models and configurations, migrations and the design-time `DbContext` factory. |
 | `GHLearning.CleanArchitecture.WebApi` | Presentation | Controllers (`Users`, `TodoItems`, `Info`), result filters, middleware (correlation, tracing), authentication setup and `Program.cs`. |
-| `test/*` | Tests | Unit tests for the application and infrastructure layers. |
+| `test/*` | Tests | Isolated tests for the application, infrastructure and Web API layers. No MySQL server is needed. |
 
 Summary:
 - **Core** holds the most important and purest business logic.

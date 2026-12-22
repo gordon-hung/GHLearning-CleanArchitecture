@@ -50,7 +50,7 @@
 | `GHLearning.CleanArchitecture.SharedKernel` | 共享內核 | 跨層共用的程式碼：`Result`、`Error`、`ValidationError`、追蹤標頭、`ISequentialGuidGenerator`。 |
 | `GHLearning.CleanArchitecture.Migrations` | 基礎設施層 | EF Core `SampleContext`、實體模型與設定、Migrations 與設計階段的 `DbContext` factory。 |
 | `GHLearning.CleanArchitecture.WebApi` | 介面層 | Controller（`Users`、`TodoItems`、`Info`）、結果過濾器、中介軟體（Correlation、Trace）、驗證設定與 `Program.cs`。 |
-| `test/*` | 測試 | 應用層與基礎設施層的單元測試。 |
+| `test/*` | 測試 | 應用層、基礎設施層與 Web API 的隔離測試，不需要 MySQL 伺服器。 |
 
 總結：
 - **Core** 層包含最重要、最純粹的業務邏輯。
