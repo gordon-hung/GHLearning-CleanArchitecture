@@ -25,16 +25,22 @@ jobs:
 
       # Build the project
       - name: Build project
-        run: dotnet build --configuration Release
+        run: dotnet build --configuration Release --no-restore
 
-      # Run tests and collect code coverage
-      - name: Run tests with code coverage
+      # Run tests once: code coverage + JUnit report
+      - name: Run tests with code coverage and JUnit report
         run: |
-          dotnet test --configuration Release --collect:"XPlat Code Coverage"
+          dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage" -l:"junit;LogFilePath=junit.xml"
 
       # Upload code coverage report
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v5
         with:
-            token: ${{ secrets.CODECOV_TOKEN }}
-            slug: gordon-hung/ghlearning-cleanarchitecture
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+      # Upload test results to Codecov
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/test-results-action@v1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
