@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+		<PackageReference Include="CorrelationId" Version="3.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+		<!-- JwtBearer -> Microsoft.IdentityModel.Tokens 8.x 間接引用 Microsoft.Bcl.Cryptography 10.0.2（GHSA-jhxf-6qff-p2jg），直接指定已修正版本 -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="11.0.1" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="11.0.1" />
+		<PackageReference Include="Scrutor" Version="7.0.0" />
+		<PackageReference Include="SequentialGuid" Version="7.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\GHLearning.CleanArchitectureSample.Application\GHLearning.CleanArchitectureSample.Application.csproj" />
+		<ProjectReference Include="..\GHLearning.CleanArchitectureSample.Core\GHLearning.CleanArchitectureSample.Core.csproj" />
+		<ProjectReference Include="..\GHLearning.CleanArchitectureSample.SharedKernel\GHLearning.CleanArchitectureSample.SharedKernel.csproj" />
+	</ItemGroup>
+
+</Project>

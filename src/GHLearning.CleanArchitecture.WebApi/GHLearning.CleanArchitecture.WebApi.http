@@ -1,6 +1,0 @@
-@GHLearning.CleanArchitecture.WebApi_HostAddress = http://localhost:5041
-
-GET {{GHLearning.CleanArchitecture.WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

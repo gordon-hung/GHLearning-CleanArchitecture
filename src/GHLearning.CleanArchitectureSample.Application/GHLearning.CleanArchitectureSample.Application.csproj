@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+		<!-- MediatR 13 起改為商業授權，固定使用最後的 Apache-2.0 版本 12.5.0，請勿升級主版本 -->
+		<PackageReference Include="MediatR" Version="12.5.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\GHLearning.CleanArchitectureSample.Core\GHLearning.CleanArchitectureSample.Core.csproj" />
+		<ProjectReference Include="..\GHLearning.CleanArchitectureSample.SharedKernel\GHLearning.CleanArchitectureSample.SharedKernel.csproj" />
+	</ItemGroup>
+
+</Project>

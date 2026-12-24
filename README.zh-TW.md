@@ -1,6 +1,6 @@
-# ghlearning-cleanarchitecture
+# ghlearning-cleanarchitecture-sample
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-cleanarchitecture/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-cleanarchitecture/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-cleanarchitecture) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-cleanarchitecture/graph/badge.svg?token=C8QLMXHVIO)](https://codecov.io/gh/gordon-hung/ghlearning-cleanarchitecture)
+[![GitHub Actions](https://github.com/gordon-hung/ghlearning-cleanarchitecture-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-cleanarchitecture-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-cleanarchitecture-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-cleanarchitecture-sample/graph/badge.svg?token=C8QLMXHVIO)](https://codecov.io/gh/gordon-hung/ghlearning-cleanarchitecture-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -44,12 +44,12 @@
 
 | 專案 | 層級 | 職責 |
 |---|---|---|
-| `GHLearning.CleanArchitecture.Core` | 核心層 | 實體、領域錯誤與 Repository 介面（`IUserRepository`、`ITodoItemRepository`），不依賴任何框架。 |
-| `GHLearning.CleanArchitecture.Application` | 應用層 | 以 MediatR command/query 實作的用例（`Users/*`、`TodoItems/*`）、驗證器與 pipeline behavior；定義 `IPasswordHasher`、`ITokenProvider`、`IUserContext` 等抽象。 |
-| `GHLearning.CleanArchitecture.Infrastructure` | 基礎設施層 | EF Core 持久化、Repository 實作、JWT token provider、密碼雜湊、權限授權、Correlation ID。 |
-| `GHLearning.CleanArchitecture.SharedKernel` | 共享內核 | 跨層共用的程式碼：`Result`、`Error`、`ValidationError`、追蹤標頭、`ISequentialGuidGenerator`。 |
-| `GHLearning.CleanArchitecture.Migrations` | 基礎設施層 | EF Core `SampleContext`、實體模型與設定、Migrations 與設計階段的 `DbContext` factory。 |
-| `GHLearning.CleanArchitecture.WebApi` | 介面層 | Controller（`Users`、`TodoItems`、`Info`）、結果過濾器、中介軟體（Correlation、Trace）、驗證設定與 `Program.cs`。 |
+| `GHLearning.CleanArchitectureSample.Core` | 核心層 | 實體、領域錯誤與 Repository 介面（`IUserRepository`、`ITodoItemRepository`），不依賴任何框架。 |
+| `GHLearning.CleanArchitectureSample.Application` | 應用層 | 以 MediatR command/query 實作的用例（`Users/*`、`TodoItems/*`）、驗證器與 pipeline behavior；定義 `IPasswordHasher`、`ITokenProvider`、`IUserContext` 等抽象。 |
+| `GHLearning.CleanArchitectureSample.Infrastructure` | 基礎設施層 | EF Core 持久化、Repository 實作、JWT token provider、密碼雜湊、權限授權、Correlation ID。 |
+| `GHLearning.CleanArchitectureSample.SharedKernel` | 共享內核 | 跨層共用的程式碼：`Result`、`Error`、`ValidationError`、追蹤標頭、`ISequentialGuidGenerator`。 |
+| `GHLearning.CleanArchitectureSample.Migrations` | 基礎設施層 | EF Core `SampleContext`、實體模型與設定、Migrations 與設計階段的 `DbContext` factory。 |
+| `GHLearning.CleanArchitectureSample.WebApi` | 介面層 | Controller（`Users`、`TodoItems`、`Info`）、結果過濾器、中介軟體（Correlation、Trace）、驗證設定與 `Program.cs`。 |
 | `test/*` | 測試 | 應用層、基礎設施層與 Web API 的隔離測試，不需要 MySQL 伺服器。 |
 
 總結：
@@ -60,13 +60,13 @@
 
 ## 快速開始
 
-需求：[.NET 11 SDK](https://dotnet.microsoft.com/download) 與一個 MySQL 執行個體（連線字串見 `src/GHLearning.CleanArchitecture.WebApi/appsettings.json` 的 `ConnectionStrings:MySql`）。
+需求：[.NET 11 SDK](https://dotnet.microsoft.com/download) 與一個 MySQL 執行個體（連線字串見 `src/GHLearning.CleanArchitectureSample.WebApi/appsettings.json` 的 `ConnectionStrings:MySql`）。
 
 ```bash
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.CleanArchitecture.WebApi
+dotnet run --project src/GHLearning.CleanArchitectureSample.WebApi
 ```
 
 Web API 啟動後即可使用 Swagger UI。
